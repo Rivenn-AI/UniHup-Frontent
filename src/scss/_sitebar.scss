@@ -151,19 +151,39 @@ html:has(.sitebar:not(.sitebar--open)) {
 		white-space: nowrap;
 	}
 }
-/* On the first page the bar is part of the photo, and follows the page with a shade behind it. */
+/* On the first page the bar is part of the photo, and follows the page as a thin, clear strip. */
 .sitebar:has(~ main .hall) {
 	position: fixed;
 	z-index: 10;
 	inset: 0 0 auto;
 	border: 0;
-	color: #fff;
 	transition: background-color 0.25s;
 
-	&.sitebar--shade {
-		background: rgb(16 26 66 / 78%);
-		backdrop-filter: blur(16px) saturate(1.5);
+	.sitebar__row {
+		transition: min-height 0.25s;
 	}
+	&:not(.sitebar--top) {
+		backdrop-filter: blur(14px);
+
+		.sitebar__row {
+			min-height: 60px;
+		}
+	}
+	&.sitebar--photo {
+		background: rgb(16 26 66 / 16%);
+	}
+	&.sitebar--page {
+		background: color-mix(in srgb, var(--paper) 62%, transparent);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		.sitebar__row {
+			transition: none;
+		}
+	}
+}
+.sitebar:is(.sitebar--top, .sitebar--photo) {
+	color: #fff;
 
 	nav a:hover,
 	.theme:hover {

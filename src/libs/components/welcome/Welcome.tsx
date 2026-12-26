@@ -35,22 +35,24 @@ const onScroll = (onChange: () => void) => {
 	window.addEventListener('scroll', onChange, { passive: true });
 	return () => window.removeEventListener('scroll', onChange);
 };
+/** What lies under the menu decides its colours. */
+const getPlace = () => {
+	const photo = document.querySelector('.hall')?.getBoundingClientRect();
+	if (!photo || photo.top > -8) return 'top';
+	return photo.bottom > 60 ? 'photo' : 'page';
+};
 
 /** The open website, also for people who are signed in: what Nexora is, how a university works on it, and a way to ask for it. */
 export function Welcome() {
 	useTheme(true);
-	const isScrolled = useSyncExternalStore(
-		onScroll,
-		() => window.scrollY > 8,
-		() => false,
-	);
+	const place = useSyncExternalStore(onScroll, getPlace, () => 'top');
 	const enter = useToken() ? { href: '/', label: 'My page' } : { href: '/login', label: 'Sign in' };
 	return (
 		<>
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>
-			<header className={isScrolled ? 'sitebar sitebar--open sitebar--shade' : 'sitebar sitebar--open'}>
+			<header className={`sitebar sitebar--open sitebar--${place}`}>
 				<div className="sitebar__row">
 					<Link className="sitebar__logo" href="/welcome">
 						<Logo height={40} />
