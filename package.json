@@ -1,0 +1,33 @@
+{
+  "name": "unihub-next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,scss}\""
+  },
+  "dependencies": {
+    "@apollo/client": "^4.3.11",
+    "graphql": "^16.15.0",
+    "jsqr": "^1.4.0",
+    "next": "16.5.1",
+    "qrcode.react": "^4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "^7.8.2",
+    "sass": "^1.109.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prettier": "^3.0.0",
+    "typescript": "^5"
+  }
+}
