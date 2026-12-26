@@ -63,9 +63,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 		member.memberType === 'UNIVERSITY_ADMIN'
 			? manageLinks.filter((link) => member.memberPermissions.includes(link.need))
 			: [];
-	// Students and teachers see the UniHub logo only while they sign in.
+	// Students and teachers see the Nexora logo only while they sign in.
 	const isAdmin = member.memberType === 'SUPER_ADMIN' || member.memberType === 'UNIVERSITY_ADMIN';
 	const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+	const home: PhoneLink = { href: '/', label: 'Home', icon: 'home' };
 	const messagesTab: PhoneLink = { href: '/messages', label: 'Messages', icon: 'message', count: messageCount };
 	const teacherMenu: PhoneLink[] = [
 		{ href: '/courses', label: 'Subjects', icon: 'subjects' },
@@ -74,33 +75,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 		{ href: '/account', label: 'Settings', icon: 'settings' },
 	];
 	const teacherTabs: PhoneLink[] = [
-		{ href: '/', label: 'Home', icon: 'home' },
+		home,
 		{ href: '/submissions', label: 'Submitted', icon: 'inbox', count: work.data?.getNewSubmissionCount },
 		{ href: '/todo', label: 'To-do', icon: 'todo' },
 		{ href: '/assign', label: 'Assign', icon: 'addPage' },
 		messagesTab,
 	];
 	const studentTabs: PhoneLink[] = [
-		{ href: '/', label: 'Home', icon: 'home' },
+		home,
 		{ href: '/calendar', label: 'Calendar', icon: 'calendar' },
 		{ href: '/todo', label: 'To-do', icon: 'todo' },
 		{ href: '/notifications', label: 'Notifications', icon: 'bell', count },
 		messagesTab,
 	];
 	const bell: PhoneLink = { href: '/notifications', label: 'Notifications', icon: 'bell', count };
-	const adminMenu: PhoneLink[] = [
-		{ href: '/', label: 'Home', icon: 'home' },
-		...managed,
-		...(hasNotifications ? [bell] : []),
-		{ href: '/account', label: 'Account', icon: 'person' },
-	];
+	const account: PhoneLink = { href: '/account', label: 'Account', icon: 'person' };
+	// The everyday pages of an administrator are at the bottom of a phone, the others in the menu.
+	const isEveryday = ({ href }: PhoneLink) => ['/manage/courses', '/manage/people', '/manage/academics'].includes(href);
+	const adminMenu: PhoneLink[] = [...managed.filter((link) => !isEveryday(link)), account];
+	const adminTabs: PhoneLink[] = [home, ...managed.filter(isEveryday), bell];
 	const subjectsLink: PhoneLink = { href: '/courses', label: 'Subjects', icon: 'subjects' };
 	const phone: { menu: PhoneLink[]; tabs?: PhoneLink[]; quick?: PhoneLink } = isAdmin
-		? { menu: adminMenu, quick: hasNotifications ? bell : undefined }
+		? hasNotifications
+			? { menu: adminMenu, tabs: adminTabs }
+			: { menu: [home, account] }
 		: isTeacher
 			? { menu: teacherMenu, tabs: teacherTabs, quick: subjectsLink }
 			: { menu: studentMenu, tabs: studentTabs, quick: subjectsLink };
-	const home: PhoneLink = { href: '/', label: 'Home', icon: 'home' };
 	const planner: PhoneLink[] = [
 		{ href: '/calendar', label: 'Calendar', icon: 'calendar' },
 		{ href: '/todo', label: 'To-do', icon: 'todo' },

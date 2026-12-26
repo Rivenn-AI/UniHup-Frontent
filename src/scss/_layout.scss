@@ -385,6 +385,11 @@ html:has(.drawer[open]) {
 			width: 48px;
 			margin-inline: -12px;
 		}
+		/* With no button at the right the logo still stands in the middle. */
+		&__logo:last-child {
+			margin-inline: auto;
+			padding-right: 24px;
+		}
 		&__quick[aria-current] {
 			box-shadow: inset 0 -3px var(--ink);
 		}
@@ -407,7 +412,8 @@ html:has(.drawer[open]) {
 		bottom: 0;
 		left: 0;
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
 		border-top: 1px solid var(--line);
 		background: var(--paper);
 
