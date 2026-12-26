@@ -98,6 +98,72 @@ textarea {
 	border-radius: 12px;
 	background: var(--paper);
 }
+/*
+ * The list of a select opens inside the page, right under its field. Browsers that cannot do this yet
+ * keep their own list.
+ */
+@supports (appearance: base-select) {
+	select,
+	::picker(select) {
+		appearance: base-select;
+	}
+	select {
+		align-items: center;
+		overflow: hidden;
+		cursor: pointer;
+		white-space: nowrap;
+
+		&:disabled {
+			cursor: not-allowed;
+		}
+		&::picker-icon {
+			content: '';
+			flex: none;
+			width: 8px;
+			height: 8px;
+			margin: -4px 4px 0 auto;
+			border: solid currentcolor;
+			border-width: 0 2px 2px 0;
+			rotate: 45deg;
+		}
+	}
+	::picker(select) {
+		position-area: block-end span-all;
+		position-try-fallbacks: block-start span-all;
+		justify-self: anchor-center; /* under the field, moved only as far as the screen edge asks */
+		width: max-content;
+		max-width: max(anchor-size(width), min(260px, 100vw - 16px)); /* as wide as the field, a small field may get more */
+		max-height: min(320px, 45dvh);
+		margin: 4px 8px;
+		padding: 4px;
+		overflow-y: auto;
+		border: 1px solid #8b9095;
+		border-radius: 12px;
+		background: var(--paper);
+	}
+	option {
+		min-height: 44px;
+		padding: 8px;
+		border-radius: 8px;
+		white-space: normal;
+
+		&:hover,
+		&:focus-visible {
+			outline: 0;
+			background: var(--wash);
+		}
+		&:checked {
+			font-weight: 600;
+		}
+		&:disabled {
+			color: #6b7075;
+		}
+		&::checkmark {
+			order: 1;
+			margin-left: auto;
+		}
+	}
+}
 ::placeholder {
 	color: var(--quiet);
 	opacity: 1;
