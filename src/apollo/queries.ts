@@ -1,5 +1,7 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type {
+	Contact,
+	ContactStatus,
 	AcademicRecord,
 	Assignment,
 	CalendarData,
@@ -636,6 +638,30 @@ export const GET_PLATFORM_REPORT: Doc<'getPlatformReportByAdmin', PlatformReport
 			teachers
 			administrators
 		}
+	}
+`;
+export const GET_CONTACTS: ListDoc<'getContactsByAdmin', Contact, { search: { contactStatus?: ContactStatus } }> = gql`
+	query ($input: ContactsInquiry!) {
+		getContactsByAdmin(input: $input) {
+			list {
+				_id
+				contactStatus
+				contactName
+				contactUniversity
+				contactEmail
+				contactPhone
+				contactMessage
+				createdAt
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+export const GET_NEW_CONTACT_COUNT: Doc<'getNewContactCountByAdmin', number> = gql`
+	query {
+		getNewContactCountByAdmin
 	}
 `;
 export const GET_UNIVERSITIES: ListDoc<'getAllUniversitiesByAdmin', University, TextSearch> = gql`

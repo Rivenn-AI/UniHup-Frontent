@@ -1,5 +1,7 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type {
+	Contact,
+	ContactStatus,
 	Course,
 	CourseGrading,
 	CourseLanguage,
@@ -676,6 +678,24 @@ export const CREATE_UNIVERSITY: Doc<'createUniversityByAdmin', Saved, FormInput>
 	mutation ($input: UniversityInput!) {
 		createUniversityByAdmin(input: $input) {
 			_id
+		}
+	}
+`;
+/** Open to everyone: a guest writes to the platform owner. */
+export const CREATE_CONTACT: Doc<'createContact', boolean, FormInput> = gql`
+	mutation ($input: ContactInput!) {
+		createContact(input: $input)
+	}
+`;
+export const UPDATE_CONTACT: Doc<
+	'updateContactByAdmin',
+	Pick<Contact, '_id' | 'contactStatus'>,
+	{ input: { _id: string; contactStatus: ContactStatus } }
+> = gql`
+	mutation ($input: ContactUpdate!) {
+		updateContactByAdmin(input: $input) {
+			_id
+			contactStatus
 		}
 	}
 `;

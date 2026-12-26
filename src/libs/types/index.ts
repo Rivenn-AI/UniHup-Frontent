@@ -452,6 +452,17 @@ export interface TemporaryPassword {
 	temporaryPassword: string;
 	expiresAt: string;
 }
+export type ContactStatus = 'NEW' | 'ANSWERED' | 'CLOSED';
+export interface Contact {
+	_id: string;
+	contactStatus: ContactStatus;
+	contactName: string;
+	contactUniversity: string;
+	contactEmail: string;
+	contactPhone: string | null;
+	contactMessage: string;
+	createdAt: string;
+}
 export interface University extends UniversityProfile {
 	_id: string;
 	universityStatus: 'ACTIVE' | 'SUSPEND' | 'DELETE';
