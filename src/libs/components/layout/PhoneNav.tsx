@@ -104,10 +104,13 @@ function Drawer({ links, isCurrent, onLeave, onClose }: Props & { onLeave: () =>
 	);
 }
 
-/** The row of buttons at the bottom of a phone. */
+/** The glass bar at the bottom of a phone. A light plate slides to the page that is open. */
 export function PhoneTabs({ links, isCurrent }: Props) {
+	const place = links.findIndex(({ href }) => isCurrent(href));
+	const style = { '--place': place, '--tabs': links.length } as React.CSSProperties;
 	return (
-		<nav className="dock" aria-label="Quick access">
+		<nav className="dock" aria-label="Quick access" style={style}>
+			{place >= 0 && <i className="dock__plate" />}
 			{links.map(({ href, label, icon, count }) => (
 				<Link key={href} href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
 					<span className="dock__icon">
