@@ -68,22 +68,20 @@ export function Account() {
 					<p className="lead">
 						{memberTypeNames[member.memberType]}, ID {member.memberNo}
 					</p>
-					{member.memberType !== 'SUPER_ADMIN' && (
-						<label className="file-link">
-							{member.memberImage ? 'Change photo' : 'Add a photo'}
-							<input
-								className="visually-hidden"
-								type="file"
-								accept={fileRules.PROFILE.extensions.join(',')}
-								disabled={busy}
-								onChange={(event) => {
-									const file = event.target.files?.[0];
-									event.target.value = '';
-									if (file) void changePhoto(file);
-								}}
-							/>
-						</label>
-					)}
+					<label className="file-link">
+						{member.memberImage ? 'Change photo' : 'Add a photo'}
+						<input
+							className="visually-hidden"
+							type="file"
+							accept={fileRules.PROFILE.extensions.join(',')}
+							disabled={busy}
+							onChange={(event) => {
+								const file = event.target.files?.[0];
+								event.target.value = '';
+								if (file) void changePhoto(file);
+							}}
+						/>
+					</label>
 				</div>
 			</div>
 
