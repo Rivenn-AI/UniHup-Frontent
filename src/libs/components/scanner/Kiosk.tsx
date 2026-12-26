@@ -129,7 +129,7 @@ export function Kiosk({ identity, onForget }: { identity: Identity; onForget: ()
 					<>
 						<h2>Hold up your code</h2>
 						<p>
-							In UniHub on your phone, open today&apos;s lesson and choose Show attendance code. A student card works
+							In Nexora on your phone, open today&apos;s lesson and choose Show attendance code. A student card works
 							too.
 						</p>
 						<p className="scanner__lesson">

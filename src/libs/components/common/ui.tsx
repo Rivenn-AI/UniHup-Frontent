@@ -11,7 +11,7 @@ export function Logo({ height }: { height: number }) {
 	return (
 		<>
 			<Image src="/logo.png" alt="" width={Math.round((height * 326) / 565)} height={height} loading="eager" />
-			<span>UniHub</span>
+			<span>Nexora</span>
 		</>
 	);
 }

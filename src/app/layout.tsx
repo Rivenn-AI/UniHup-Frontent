@@ -8,7 +8,7 @@ import { Providers } from './providers';
 const golos = Golos_Text({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--font-golos', display: 'swap' });
 
 export const metadata: Metadata = {
-	title: { default: 'UniHub', template: '%s | UniHub' },
+	title: { default: 'Nexora', template: '%s | Nexora' },
 	description: 'Timetable, subject registration, attendance and grades of your university.',
 };
 export const viewport: Viewport = { themeColor: '#ffffff' };
