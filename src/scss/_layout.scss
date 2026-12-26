@@ -1,0 +1,473 @@
+/* The bar at the top of a phone. Wider screens have the menu at the left. */
+.topbar,
+.dock {
+	display: none;
+}
+.topbar__logo {
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+/* Something new waits behind the menu button. */
+.topbar__dot {
+	position: absolute;
+	top: 12px;
+	right: 10px;
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--paper);
+	border-radius: 50%;
+	background: var(--bad);
+	box-sizing: content-box;
+}
+.drawer {
+	width: min(300px, 84vw);
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+
+	&::backdrop {
+		background: rgb(20 20 20 / 55%);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		animation: drawer-in 0.2s ease-out;
+	}
+	&__panel {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		min-height: 100%;
+		padding: 24px 12px 16px;
+	}
+	&__person {
+		display: grid;
+		gap: 12px;
+		padding: 0 44px 20px 12px;
+		border-bottom: 1px solid var(--line);
+
+		p {
+			display: grid;
+			overflow-wrap: anywhere;
+		}
+		strong {
+			font-size: 1.125rem;
+			line-height: 1.3;
+		}
+	}
+	a,
+	button {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: 100%;
+		min-height: 48px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		text-align: left;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	a[aria-current] {
+		background: var(--wash);
+		box-shadow: none;
+		font-weight: 600;
+	}
+	.count {
+		margin-left: auto;
+		background: var(--bad);
+	}
+	&__close.drawer__close {
+		position: absolute;
+		top: 12px;
+		right: 8px;
+		width: 48px;
+		justify-content: center;
+		padding: 0;
+	}
+	&__leave.drawer__leave {
+		margin-top: auto;
+		color: var(--bad);
+	}
+}
+@keyframes drawer-in {
+	from {
+		transform: translateX(-100%);
+	}
+}
+html:has(.drawer[open]) {
+	overflow: hidden;
+}
+.count {
+	position: relative; /* keeps its hidden text inside a scrolling menu */
+	min-width: 22px;
+	padding: 0 6px;
+	border-radius: 11px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 0.8125rem;
+	line-height: 22px;
+	text-align: center;
+}
+
+.page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 28px;
+	max-width: 1280px;
+	margin-inline: auto;
+	padding: 36px var(--gutter) 80px;
+
+	&--narrow {
+		max-width: 860px;
+	}
+	> section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+	> .lead {
+		margin-top: -20px;
+	}
+	> .btn {
+		justify-self: start;
+	}
+}
+.split.split {
+	grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+	gap: 16px 48px;
+	padding-top: 28px;
+	border-top: 1px solid var(--line);
+
+	> div {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		justify-items: start;
+	}
+	.scroll {
+		width: 100%;
+	}
+}
+
+/* Before the site opens: the bird is the only decoration of UniHub, so here it is large. */
+.entry {
+	min-height: 100dvh;
+
+	&__art {
+		display: none;
+	}
+	&__side {
+		display: grid;
+		place-items: center;
+		padding: 40px var(--gutter);
+	}
+	&__form {
+		display: grid;
+		gap: 20px;
+		width: min(400px, 100%);
+	}
+	&__fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+	.link {
+		justify-self: center;
+	}
+	&__logo {
+		display: grid;
+		justify-items: center;
+		gap: 8px;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+	h1 {
+		margin-bottom: 8px;
+		text-align: center;
+	}
+	input:not([type='radio']) {
+		min-height: 52px;
+		padding-inline: 16px;
+	}
+	.btn {
+		min-height: 52px;
+	}
+}
+@media (max-width: 640px) {
+	.entry {
+		display: grid;
+	}
+}
+@media (min-width: 641px) {
+	.entry {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 16px;
+		padding: 16px;
+
+		&__art {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			overflow: hidden;
+			padding: clamp(24px, 4vw, 56px);
+			border-radius: 28px;
+			background: #eeedfb;
+
+			img {
+				position: absolute;
+				top: 5%;
+				right: 6%;
+				width: auto;
+				height: min(68%, 96vh);
+				max-width: 88%;
+				object-fit: contain;
+			}
+			p {
+				position: relative;
+				max-width: 26ch;
+				font-size: 1.125rem;
+			}
+		}
+		&__name.entry__name {
+			font-size: clamp(3rem, 7.5vw, 7rem);
+			font-weight: 700;
+			letter-spacing: -0.05em;
+			line-height: 1;
+		}
+		&__logo {
+			display: none;
+		}
+		&__side {
+			padding: 24px;
+		}
+		.link {
+			justify-self: start;
+		}
+		h1 {
+			font-size: clamp(2rem, 3vw, 2.75rem);
+			text-align: left;
+		}
+	}
+}
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+	.entry__art img {
+		animation: arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+}
+@keyframes arrive {
+	from {
+		opacity: 0;
+		transform: translate(-60px, 80px) rotate(-8deg);
+	}
+}
+
+.subject {
+	padding: clamp(36px, 6vw, 72px) var(--gutter) 28px;
+
+	h1 {
+		max-width: 22ch;
+		font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+	}
+	p {
+		margin-top: 12px;
+	}
+	/* The name is an entrance on the first page and only a sign on the working pages. */
+	&--small {
+		padding-block: 18px;
+
+		h1 {
+			max-width: none;
+			font-size: 1.5rem;
+		}
+		p {
+			margin-top: 2px;
+		}
+	}
+	@media (min-width: 641px) {
+		width: min(1280px - 2 * var(--gutter), 100% - 2 * var(--gutter));
+		margin: 24px auto 0;
+		padding-inline: clamp(24px, 3vw, 40px);
+		border-radius: 24px;
+	}
+}
+.inside {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	max-width: 1280px;
+	margin-inline: auto;
+	padding: 12px var(--gutter) 80px;
+
+	&__nav {
+		display: flex;
+		gap: 4px;
+		margin-inline: calc(var(--gutter) * -1);
+		padding: 4px var(--gutter);
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		a {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 44px;
+			padding-inline: 16px;
+			border-radius: 22px;
+			font-weight: 500;
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover {
+				background: var(--wash);
+			}
+			&[aria-current] {
+				background: var(--ink);
+				color: #fff;
+			}
+			&[aria-current] .count {
+				background: #fff;
+				color: var(--ink);
+			}
+		}
+		@media (min-width: 641px) {
+			flex-wrap: wrap;
+		}
+		@media (min-width: 641px) and (max-width: 1180px) {
+			gap: 0;
+
+			a {
+				padding-inline: 12px;
+				font-size: 0.9375rem;
+			}
+		}
+	}
+	&__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 20px;
+	}
+}
+
+@media (max-width: 800px) {
+	.split.split {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+}
+/* The bird alone leaves room for the buttons; the name stays for screen readers. */
+.topbar__logo span {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+
+/* A phone works like an app: a menu button at the top, the everyday pages at the bottom. */
+@media (max-width: 640px) {
+	html {
+		scroll-padding-top: 80px;
+	}
+	.topbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		justify-content: space-between;
+		padding-inline: var(--gutter);
+		border-bottom: 1px solid var(--line);
+		background: var(--paper);
+
+		/* Only its own buttons: the menu panel is inside this bar too. */
+		> a,
+		> button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 52px;
+			padding: 0;
+			border: 0;
+			background: none;
+			text-decoration: none;
+			cursor: pointer;
+		}
+		&__menu,
+		&__quick {
+			position: relative;
+			width: 48px;
+			margin-inline: -12px;
+		}
+		&__quick[aria-current] {
+			box-shadow: inset 0 -3px var(--ink);
+		}
+		~ main {
+			padding-bottom: 64px;
+		}
+		~ main .clock,
+		~ main .register th {
+			top: 53px;
+		}
+	}
+	/* Short messages stay clear of the bottom buttons. */
+	body:has(.dock) .toasts {
+		bottom: 76px;
+	}
+	.dock {
+		position: fixed;
+		z-index: 10;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		border-top: 1px solid var(--line);
+		background: var(--paper);
+
+		a {
+			display: grid;
+			justify-items: center;
+			align-content: center;
+			gap: 2px;
+			min-height: 60px;
+			color: var(--quiet);
+			font-size: 0.6875rem;
+			line-height: 1.3;
+			text-decoration: none;
+		}
+		a[aria-current] {
+			box-shadow: inset 0 3px var(--ink);
+			color: var(--ink);
+			font-weight: 600;
+		}
+		&__icon {
+			position: relative;
+			display: grid;
+		}
+		.count {
+			position: absolute;
+			top: -6px;
+			left: 14px;
+			min-width: 18px;
+			background: var(--bad);
+			padding: 0 5px;
+			font-size: 0.6875rem;
+			line-height: 18px;
+		}
+	}
+}
+
+@media (max-width: 350px) {
+	.dock a {
+		font-size: 0.625rem;
+	}
+}

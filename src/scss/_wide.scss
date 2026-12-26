@@ -1,0 +1,96 @@
+/* Tablets and computers: lists and tables are one soft surface each, so a full page stays easy to read. */
+@media (min-width: 641px) {
+	.courses,
+	.items,
+	.notices,
+	.todos,
+	.agenda,
+	.changes,
+	.scroll {
+		border: 1px solid var(--line);
+		border-radius: 16px;
+	}
+	.courses:empty,
+	.items:empty,
+	.notices:empty {
+		border: 0;
+	}
+	.courses > li,
+	.items > li,
+	.notices > li,
+	.todos > li,
+	.agenda > li,
+	.changes > li {
+		padding-inline: 20px;
+
+		&:first-child {
+			border-top: 0;
+			border-radius: 15px 15px 0 0;
+		}
+		&:last-child {
+			border-radius: 0 0 15px 15px;
+		}
+		&:only-child {
+			border-radius: 15px;
+		}
+	}
+	.courses > li {
+		padding-block: 12px;
+	}
+	.notices > li {
+		padding-left: 40px;
+
+		&.is-new::before {
+			left: 18px;
+		}
+	}
+	/* The semester around them is a surface already. */
+	.terms .courses,
+	.picker .items {
+		border: 0;
+		border-radius: 0;
+	}
+	.terms .courses > li {
+		padding-inline: 0;
+		border-top: 1px solid var(--line);
+		border-radius: 0;
+	}
+
+	table:not(.register) {
+		th {
+			padding-block: 12px;
+			background: var(--mist);
+		}
+		th,
+		td {
+			padding-inline: 20px 12px;
+		}
+		tbody tr:last-child > td {
+			border-bottom: 0;
+		}
+		tbody tr:hover {
+			background: var(--mist);
+		}
+	}
+	.cell-actions {
+		text-align: right;
+	}
+	.dialog .scroll,
+	.dialog .items {
+		border-radius: 12px;
+	}
+	.register :is(th, td):first-child {
+		padding-left: 0;
+	}
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+	table:not(.register) {
+		th,
+		td {
+			padding-inline: 14px 6px;
+		}
+		.cell-actions > .icon-btn + .icon-btn {
+			margin-left: 0;
+		}
+	}
+}

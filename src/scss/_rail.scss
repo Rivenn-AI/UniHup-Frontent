@@ -1,0 +1,148 @@
+/* The menu at the left: icons with small names on a tablet, a full list on a computer. Phones have their own. */
+.rail {
+	--rail: 92px;
+	display: none;
+}
+@media (min-width: 641px) {
+	.rail {
+		position: fixed;
+		z-index: 10;
+		inset: 0 auto 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: var(--rail);
+		padding: 16px 8px;
+		overflow-y: auto;
+		scrollbar-width: none;
+		background: var(--mist);
+
+		~ main {
+			margin-left: 92px;
+		}
+		nav,
+		&__foot {
+			display: grid;
+			gap: 4px;
+		}
+		&__foot {
+			margin-top: auto;
+		}
+		a,
+		button {
+			position: relative;
+			display: grid;
+			justify-items: center;
+			align-content: center;
+			gap: 3px;
+			width: 100%;
+			min-height: 54px;
+			padding: 4px 2px;
+			border: 0;
+			border-radius: 14px;
+			background: none;
+			color: var(--quiet);
+			font-size: 0.75rem;
+			font-weight: 500;
+			line-height: 1.2;
+			text-align: center;
+			text-decoration: none;
+			cursor: pointer;
+
+			&:hover {
+				background: #e7e8eb;
+				color: var(--ink);
+			}
+		}
+		a[aria-current] {
+			background: var(--ink);
+			color: #fff;
+		}
+		.count {
+			position: absolute;
+			top: 2px;
+			left: 50%;
+			margin-left: 4px;
+			background: var(--bad);
+			font-size: 0.75rem;
+			line-height: 20px;
+		}
+		a.rail__logo {
+			min-height: 64px;
+			color: var(--ink);
+			font-size: 0.9375rem;
+			font-weight: 700;
+
+			&:hover {
+				background: none;
+			}
+		}
+		&__person > span:not(.avatar) {
+			position: absolute;
+			overflow: hidden;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
+		}
+		.avatar {
+			background: #fff;
+			color: var(--ink);
+		}
+	}
+}
+@media (min-width: 1181px) {
+	.rail {
+		--rail: 248px;
+		padding: 24px 14px 14px;
+
+		~ main {
+			margin-left: 248px;
+		}
+		a,
+		button {
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			gap: 12px;
+			min-height: 46px;
+			padding: 0 14px;
+			font-size: 0.9375rem;
+			text-align: left;
+		}
+		.count {
+			position: relative;
+			top: auto;
+			left: auto;
+			margin-left: auto;
+		}
+		a.rail__logo {
+			gap: 10px;
+			font-size: 1.375rem;
+			letter-spacing: -0.03em;
+		}
+		a.rail__person {
+			min-height: 64px;
+			margin-top: 8px;
+			padding: 0 10px;
+
+			> span:nth-child(2) {
+				position: static;
+				width: auto;
+				height: auto;
+				min-width: 0;
+				clip-path: none;
+			}
+			strong {
+				display: block;
+				overflow: hidden;
+				color: var(--ink);
+				font-weight: 600;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			&[aria-current] :is(strong, small) {
+				color: #fff;
+			}
+		}
+	}
+}
