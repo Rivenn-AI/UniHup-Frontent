@@ -1,0 +1,176 @@
+/* How it works: four photos to choose a person from, and that person's steps. */
+.guide {
+	&__head {
+		h1 {
+			max-width: 18ch;
+			font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+			line-height: 1.08;
+			text-wrap: balance;
+		}
+		p {
+			max-width: 60ch;
+			margin-top: 14px;
+			text-wrap: balance;
+			color: var(--quiet);
+		}
+	}
+	/* The chosen photo opens, the others wait beside it. */
+	&__people {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+
+		button {
+			position: relative;
+			overflow: hidden;
+			flex: none;
+			height: 60px;
+			padding: 0;
+			border: 0;
+			border-radius: 20px;
+			background: #2a3350;
+			color: #fff;
+			cursor: pointer;
+			transition:
+				height 0.35s ease,
+				flex-grow 0.35s ease;
+
+			&[aria-pressed='true'] {
+				height: 220px;
+			}
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(rgb(10 14 32 / 15%), rgb(10 14 32 / 70%));
+			}
+		}
+		img {
+			object-fit: cover;
+		}
+		span {
+			position: absolute;
+			z-index: 1;
+			bottom: 16px;
+			left: 20px;
+			font-size: 1.125rem;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+		@media (min-width: 641px) {
+			flex-direction: row;
+			height: clamp(280px, 32vw, 420px);
+
+			button,
+			button[aria-pressed='true'] {
+				flex: 1 1 0;
+				min-width: 0;
+				height: auto;
+			}
+			button[aria-pressed='true'] {
+				flex-grow: 3.2;
+			}
+		}
+		@media (min-width: 641px) and (max-width: 1000px) {
+			button[aria-pressed='true'] {
+				flex-grow: 2;
+			}
+			span {
+				left: 12px;
+				font-size: 0.9375rem;
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			button {
+				transition: none;
+			}
+		}
+	}
+	&__part {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+
+		h3 {
+			font-size: 1.5rem;
+		}
+		h4 {
+			margin: 0;
+			font-size: 1.0625rem;
+			font-weight: 600;
+		}
+		> p {
+			margin-top: -10px;
+			color: var(--quiet);
+		}
+		ol {
+			counter-reset: step;
+			padding: 0;
+			list-style: none;
+		}
+		ol > li {
+			counter-increment: step;
+			position: relative;
+			display: grid;
+			gap: 14px;
+			padding: 24px 0 24px 52px;
+			border-top: 1px solid var(--line);
+
+			&::before {
+				content: counter(step);
+				position: absolute;
+				top: 22px;
+				left: 0;
+				font-size: 1.75rem;
+				font-weight: 600;
+				line-height: 1.2;
+			}
+		}
+		h4 + p {
+			max-width: 56ch;
+			margin-top: 4px;
+			color: var(--quiet);
+		}
+		@media (min-width: 900px) {
+			ol > li {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				gap: 40px;
+				padding-left: 72px;
+			}
+		}
+	}
+	&__press {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: 12px;
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px 22px;
+			padding: 0;
+			list-style: none;
+		}
+		li {
+			position: relative;
+			padding: 6px 14px;
+			border-radius: 10px;
+			background: var(--wash);
+			font-weight: 500;
+
+			/* A small arrow to the next thing to press. */
+			&:not(:last-child)::after {
+				content: '';
+				position: absolute;
+				top: calc(50% - 4px);
+				right: -14px;
+				width: 7px;
+				height: 7px;
+				border: solid var(--quiet);
+				border-width: 2px 2px 0 0;
+				rotate: 45deg;
+			}
+		}
+	}
+}
