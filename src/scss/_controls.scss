@@ -12,7 +12,7 @@ textarea {
 	justify-content: center;
 	min-height: 44px;
 	padding: 8px 18px;
-	border: 1px solid #8b9095;
+	border: 1px solid var(--edge);
 	border-radius: 12px;
 	background: var(--paper);
 	font-weight: 500;
@@ -26,23 +26,23 @@ textarea {
 	&:disabled {
 		border-color: var(--line);
 		background: var(--wash);
-		color: #6b7075;
+		color: var(--dim);
 		cursor: not-allowed;
 	}
 	&--primary:not(:disabled),
 	&--on {
 		border-color: var(--ink);
 		background: var(--ink);
-		color: #fff;
+		color: var(--on-ink);
 
 		&:hover {
-			background: #3a3a3a;
+			background: var(--ink-soft);
 		}
 	}
 	&--danger {
 		border-color: var(--bad);
 		background: var(--bad);
-		color: #fff;
+		color: var(--on-ink);
 	}
 	&--wide {
 		width: 100%;
@@ -83,7 +83,7 @@ textarea {
 		background: var(--wash);
 	}
 	&:disabled {
-		color: #6b7075;
+		color: var(--dim);
 		cursor: not-allowed;
 	}
 }
@@ -94,7 +94,7 @@ textarea {
 	width: 100%;
 	min-height: 44px;
 	padding: 8px 12px;
-	border: 1px solid #8b9095;
+	border: 1px solid var(--edge);
 	border-radius: 12px;
 	background: var(--paper);
 }
@@ -137,7 +137,7 @@ textarea {
 		margin: 4px 8px;
 		padding: 4px;
 		overflow-y: auto;
-		border: 1px solid #8b9095;
+		border: 1px solid var(--edge);
 		border-radius: 12px;
 		background: var(--paper);
 	}
@@ -156,7 +156,7 @@ textarea {
 			font-weight: 600;
 		}
 		&:disabled {
-			color: #6b7075;
+			color: var(--dim);
 		}
 		&::checkmark {
 			order: 1;
@@ -193,7 +193,7 @@ input[type='radio'] {
 		margin: 0;
 		padding: 4px;
 		overflow-y: auto;
-		border: 1px solid #8b9095;
+		border: 1px solid var(--edge);
 		border-radius: 12px;
 		background: var(--paper);
 		list-style: none;
@@ -469,11 +469,15 @@ main > .empty {
 	padding: 12px 20px;
 	border-radius: 12px;
 	background: var(--ink);
-	color: #fff;
+	color: var(--on-ink);
 
 	&--error {
 		background: var(--bad);
 	}
+}
+dialog {
+	background: var(--paper);
+	color: var(--ink);
 }
 .dialog {
 	width: min(440px, calc(100vw - 32px));

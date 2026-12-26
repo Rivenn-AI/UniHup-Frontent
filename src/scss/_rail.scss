@@ -50,13 +50,13 @@
 			cursor: pointer;
 
 			&:hover {
-				background: #e7e8eb;
+				background: var(--hover);
 				color: var(--ink);
 			}
 		}
 		a[aria-current] {
 			background: var(--ink);
-			color: #fff;
+			color: var(--on-ink);
 		}
 		.count {
 			position: absolute;
@@ -85,7 +85,7 @@
 			clip-path: inset(50%);
 		}
 		.avatar {
-			background: #fff;
+			background: var(--plate);
 			color: var(--ink);
 		}
 	}
@@ -141,7 +141,7 @@
 				white-space: nowrap;
 			}
 			&[aria-current] :is(strong, small) {
-				color: #fff;
+				color: var(--on-ink);
 			}
 		}
 	}

@@ -8,6 +8,10 @@
 	font-weight: 700;
 	letter-spacing: -0.03em;
 }
+/* The dark feathers of the bird stay visible at night. */
+[data-theme='night'] img[src*='logo.png'] {
+	filter: brightness(1.6) drop-shadow(0 0 1px rgb(255 255 255 / 60%));
+}
 /* Something new waits behind the menu button. */
 .topbar__dot {
 	position: absolute;
@@ -109,7 +113,7 @@ html:has(.drawer[open]) {
 	padding: 0 6px;
 	border-radius: 11px;
 	background: var(--ink);
-	color: #fff;
+	color: var(--on-ink);
 	font-size: 0.8125rem;
 	line-height: 22px;
 	text-align: center;
@@ -194,6 +198,7 @@ html:has(.drawer[open]) {
 		font-size: 1.25rem;
 		font-weight: 700;
 		letter-spacing: -0.03em;
+		text-decoration: none;
 	}
 	h1 {
 		margin-bottom: 8px;
@@ -309,7 +314,7 @@ html:has(.drawer[open]) {
 			}
 			&[aria-current] {
 				background: var(--ink);
-				color: #fff;
+				color: var(--on-ink);
 			}
 			&[aria-current] .count {
 				background: #fff;

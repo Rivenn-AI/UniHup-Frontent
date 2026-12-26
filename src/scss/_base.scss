@@ -9,7 +9,32 @@
 	--bad: #b3261e;
 	--good: #1b6e3c;
 	--wait: #ffe08a;
+	--edge: #8b9095;
+	--dim: #6b7075;
+	--hover: #e7e8eb;
+	--plate: #fff;
+	--on-ink: #fff;
+	--ink-soft: #3a3a3a;
 	--gutter: clamp(16px, 4vw, 48px);
+}
+/* The night look, for now only for the platform owner. */
+:root[data-theme='night'] {
+	color-scheme: dark;
+	--paper: #12151f;
+	--ink: #eef0f6;
+	--quiet: #a9b0c2;
+	--line: #2f3547;
+	--wash: #202534;
+	--mist: #181c28;
+	--bad: #ff9a90;
+	--good: #7fd6a2;
+	--wait: #5c4700;
+	--edge: #707a94;
+	--dim: #8a92a6;
+	--hover: #2a3042;
+	--plate: #2f3547;
+	--on-ink: #12151f;
+	--ink-soft: #cfd4e2;
 }
 
 *,
@@ -119,7 +144,7 @@ small {
 	z-index: 20;
 	padding: 10px 16px;
 	background: var(--ink);
-	color: #fff;
+	color: var(--on-ink);
 
 	&:focus {
 		top: 8px;

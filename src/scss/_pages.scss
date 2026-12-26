@@ -383,7 +383,7 @@
 		background: var(--wash);
 
 		&:has(a):hover {
-			background: #e9eaec;
+			background: var(--hover);
 		}
 	}
 	dt {
