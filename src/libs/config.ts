@@ -99,7 +99,6 @@ export const permissionNames: Record<MemberPermission, string> = {
 	MANAGE_DEVICES: 'Classroom scanners',
 	MANAGE_MEMBERS: 'Teachers and students',
 	VIEW_REPORTS: 'Reports',
-	VIEW_AUDIT_LOGS: 'Change history',
 };
 
 /** Where a notification leads. */

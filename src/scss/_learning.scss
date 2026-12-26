@@ -487,33 +487,6 @@
 	}
 }
 
-.changes li {
-	display: grid;
-	gap: 2px;
-	padding: 14px 0;
-	border-top: 1px solid var(--line);
-
-	summary {
-		padding: 4px 0;
-		cursor: pointer;
-	}
-	dl > div {
-		display: grid;
-		grid-template-columns: 160px minmax(0, 1fr);
-		gap: 12px;
-		padding: 4px 0;
-	}
-	dt {
-		color: var(--quiet);
-	}
-	dd {
-		overflow-wrap: anywhere;
-	}
-	del {
-		color: var(--quiet);
-	}
-}
-
 /* Administration */
 .tabs {
 	display: flex;
@@ -562,10 +535,6 @@
 	}
 	.messages__back {
 		display: inline;
-	}
-	.changes dl > div {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0;
 	}
 }
 @media (prefers-reduced-motion: reduce) {

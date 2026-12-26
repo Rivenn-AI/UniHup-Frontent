@@ -9,5 +9,4 @@ export const manageLinks: { href: string; label: string; icon: IconName; need: M
 	{ href: '/manage/structure', label: 'Structure', icon: 'structure', need: 'MANAGE_STRUCTURE' },
 	{ href: '/manage/devices', label: 'Scanners', icon: 'scanner', need: 'MANAGE_DEVICES' },
 	{ href: '/manage/settings', label: 'Settings', icon: 'settings', need: 'MANAGE_SETTINGS' },
-	{ href: '/manage/history', label: 'History', icon: 'history', need: 'VIEW_AUDIT_LOGS' },
 ];

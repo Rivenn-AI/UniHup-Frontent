@@ -7,7 +7,6 @@ import type {
 	Attendance,
 	AttemptStatus,
 	AttendanceStatistics,
-	AuditLog,
 	ClassroomDetail,
 	Conversation,
 	Course,
@@ -527,11 +526,6 @@ export const GET_COURSE_GRADES: Doc<'getCourseGrades', StudentGrade[], { courseI
 		gradePassed publishedAt ${MEMBER_SUMMARY}
 	} }
 `;
-const AUDIT = `_id auditAction auditGroup auditBefore auditAfter auditIp createdAt
-	actorData { _id memberFullName memberNo }`;
-export const GET_COURSE_HISTORY: ListDoc<'getCourseHistory', AuditLog, { courseId: string }> = gql`
-	query ($input: CourseHistoryInquiry!) { getCourseHistory(input: $input) { list { ${AUDIT} } ${TOTAL} } }
-`;
 
 /* Administration of a university */
 interface TextSearch {
@@ -610,9 +604,6 @@ export const GET_COURSE_SCHEDULES: Doc<'getCourseSchedules', Schedule[], { cours
 	query ($courseId: String!) { getCourseSchedules(courseId: $courseId) {
 		_id courseId scheduleDay scheduleStart scheduleEnd ${COURSE_SUMMARY} ${CLASSROOM}
 	} }
-`;
-export const GET_AUDIT_LOGS: ListDoc<'getAuditLogsByAdmin', AuditLog, { search: { auditAction?: string } }> = gql`
-	query ($input: AuditLogsInquiry!) { getAuditLogsByAdmin(input: $input) { list { ${AUDIT} } ${TOTAL} } }
 `;
 export const GET_UNIVERSITY_REPORT: Doc<'getUniversityReportByAdmin', UniversityReport, { semesterId?: string }> = gql`
 	query ($semesterId: String) {

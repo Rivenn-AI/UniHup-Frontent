@@ -114,7 +114,7 @@ export function GradeBook() {
 					<EntityForm
 						fields={[
 							{ name: 'totalScore', label: 'Total score', type: 'number', min: 0, max: 100, step: 0.01 },
-							{ name: 'reason', label: 'Reason', hint: 'It stays in the change history', maxLength: 500 },
+							{ name: 'reason', label: 'Reason', hint: 'Why the grade changes', maxLength: 500 },
 						]}
 						values={{ totalScore: corrected.totalScore }}
 						action="Correct grade"

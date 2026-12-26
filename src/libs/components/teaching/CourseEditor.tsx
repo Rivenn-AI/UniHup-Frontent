@@ -1,21 +1,19 @@
 'use client';
 
-import { useMutation, useQuery } from '@apollo/client/react';
+import { useMutation } from '@apollo/client/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { UPDATE_COURSE } from '@/apollo/mutations';
-import { GET_COURSE, GET_COURSE_HISTORY } from '@/apollo/queries';
+import { GET_COURSE } from '@/apollo/queries';
 import { languageNames } from '@/libs/config';
 import { toast } from '@/libs/feedback';
 import { useCourse } from '@/libs/hooks/useCourse';
 import { useMember } from '@/libs/hooks/useMember';
 import type { CourseLanguage } from '@/libs/types';
-import { ChangeList } from '../common/ChangeList';
 import { EntityForm, type FormField } from '../common/EntityForm';
-import { Empty, Failed, Field, Loading, Pagination } from '../common/ui';
+import { Empty, Field } from '../common/ui';
 
-const LIMIT = 10;
 const lines = (value: unknown) =>
 	String(value ?? '')
 		.split('\n')
@@ -151,24 +149,6 @@ export function CourseEditor() {
 					</fieldset>
 				</EntityForm>
 			</div>
-			<History courseId={course._id} />
 		</>
-	);
-}
-
-function History({ courseId }: { courseId: string }) {
-	const [page, setPage] = useState(1);
-	const { data, error, refetch } = useQuery(GET_COURSE_HISTORY, {
-		variables: { input: { page, limit: LIMIT, courseId } },
-	});
-	if (error && !data) return <Failed error={error} retry={() => void refetch()} />;
-	if (!data) return <Loading />;
-	const { list, metaCounter } = data.getCourseHistory;
-	return (
-		<section>
-			<h2>Changes</h2>
-			<ChangeList list={list} />
-			<Pagination page={page} limit={LIMIT} total={metaCounter?.[0]?.total ?? 0} onPage={setPage} />
-		</section>
 	);
 }

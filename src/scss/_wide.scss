@@ -5,7 +5,6 @@
 	.notices,
 	.todos,
 	.agenda,
-	.changes,
 	.scroll {
 		border: 1px solid var(--line);
 		border-radius: 16px;
@@ -19,8 +18,7 @@
 	.items > li,
 	.notices > li,
 	.todos > li,
-	.agenda > li,
-	.changes > li {
+	.agenda > li {
 		padding-inline: 20px;
 
 		&:first-child {

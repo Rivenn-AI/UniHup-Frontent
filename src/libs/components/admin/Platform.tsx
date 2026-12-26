@@ -172,10 +172,12 @@ function Administrators({ universityId }: { universityId: string }) {
 					{ label: 'State', show: (item) => memberStatusNames[item.memberStatus] },
 					{
 						label: 'May manage',
-						show: (item) =>
-							item.memberPermissions.length === Object.keys(permissionNames).length
-								? 'Everything'
-								: item.memberPermissions.map((permission) => permissionNames[permission]).join(', ') || 'Nothing',
+						show: (item) => {
+							const all = Object.entries(permissionNames);
+							const given = all.filter(([key]) => (item.memberPermissions as string[]).includes(key));
+							if (given.length === all.length) return 'Everything';
+							return given.map(([, name]) => name).join(', ') || 'Nothing';
+						},
 					},
 					{
 						label: 'Last sign-in',

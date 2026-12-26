@@ -34,13 +34,7 @@ export interface UniversityProfile {
 
 export type MemberStatus = 'ACTIVE' | 'BLOCK' | 'DELETE';
 export type MemberPermission =
-	| 'MANAGE_SETTINGS'
-	| 'MANAGE_STRUCTURE'
-	| 'MANAGE_ACADEMICS'
-	| 'MANAGE_DEVICES'
-	| 'MANAGE_MEMBERS'
-	| 'VIEW_REPORTS'
-	| 'VIEW_AUDIT_LOGS';
+	'MANAGE_SETTINGS' | 'MANAGE_STRUCTURE' | 'MANAGE_ACADEMICS' | 'MANAGE_DEVICES' | 'MANAGE_MEMBERS' | 'VIEW_REPORTS';
 
 export interface Member {
 	_id: string;
@@ -450,16 +444,6 @@ export interface StudentStatistics extends Omit<AttendanceStatistics, 'courseDat
 export interface StudentGrade extends Omit<Grade, 'courseData'> {
 	memberId: string;
 	memberData: MemberSummary | null;
-}
-export interface AuditLog {
-	_id: string;
-	auditAction: string;
-	auditGroup: string;
-	auditBefore: string | null;
-	auditAfter: string | null;
-	auditIp: string | null;
-	createdAt: string;
-	actorData: { _id: string; memberFullName: string; memberNo: string } | null;
 }
 
 /* Administration */
