@@ -9,7 +9,7 @@ const golos = Golos_Text({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable
 
 export const metadata: Metadata = {
 	title: { default: 'Nexora', template: '%s | Nexora' },
-	description: 'Timetable, subject registration, attendance and grades of your university.',
+	description: 'One place for a university: registration, timetable, attendance, lessons and grades.',
 };
 export const viewport: Viewport = { themeColor: '#ffffff' };
 

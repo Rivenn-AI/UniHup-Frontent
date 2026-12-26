@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Logo } from '../common/ui';
 
 const photos = ['campus', 'students', 'friends'];
@@ -16,9 +17,9 @@ export function Entry({ children }: { children: React.ReactNode }) {
 			</div>
 			<div className="entry__side">
 				<div className="entry__form">
-					<p className="entry__logo">
+					<Link className="entry__logo" href="/welcome">
 						<Logo height={96} />
-					</p>
+					</Link>
 					{children}
 				</div>
 			</div>
