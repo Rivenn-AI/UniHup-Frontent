@@ -155,8 +155,9 @@ html:has(.drawer[open]) {
 	}
 }
 
-/* Before the site opens: the bird is the only decoration of UniHub, so here it is large. */
+/* Before the site opens: the logo above the form, and photos beside it where there is room. */
 .entry {
+	display: grid;
 	min-height: 100dvh;
 
 	&__art {
@@ -171,6 +172,12 @@ html:has(.drawer[open]) {
 		display: grid;
 		gap: 20px;
 		width: min(400px, 100%);
+	}
+	/* A page without photos, such as the setup of a scanner. */
+	> .entry__form {
+		place-self: center;
+		width: min(400px, 100% - 2 * var(--gutter));
+		margin-block: 40px;
 	}
 	&__fields {
 		display: grid;
@@ -200,73 +207,44 @@ html:has(.drawer[open]) {
 		min-height: 52px;
 	}
 }
-@media (max-width: 640px) {
-	.entry {
-		display: grid;
-	}
-}
 @media (min-width: 641px) {
-	.entry {
-		display: grid;
+	.entry:has(.entry__art) {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 16px;
 		padding: 16px;
+	}
+	/* One picture above another on a tablet, the building beside the people on a computer. */
+	.entry__art {
+		position: sticky;
+		top: 16px;
+		display: grid;
+		gap: 12px;
+		height: calc(100dvh - 32px);
 
-		&__art {
+		div {
 			position: relative;
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-end;
 			overflow: hidden;
-			padding: clamp(24px, 4vw, 56px);
-			border-radius: 28px;
-			background: #eeedfb;
+			border-radius: 24px;
+			background: var(--mist);
+		}
+		img {
+			object-fit: cover;
+		}
+	}
+	.entry__side {
+		padding: 24px;
+	}
+	.entry h1 {
+		font-size: clamp(2rem, 3vw, 2.75rem);
+	}
+}
+@media (min-width: 1181px) {
+	.entry__art {
+		grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.15fr) minmax(0, 1fr);
 
-			img {
-				position: absolute;
-				top: 5%;
-				right: 6%;
-				width: auto;
-				height: min(68%, 96vh);
-				max-width: 88%;
-				object-fit: contain;
-			}
-			p {
-				position: relative;
-				max-width: 26ch;
-				font-size: 1.125rem;
-			}
+		div:first-child {
+			grid-row: span 2;
 		}
-		&__name.entry__name {
-			font-size: clamp(3rem, 7.5vw, 7rem);
-			font-weight: 700;
-			letter-spacing: -0.05em;
-			line-height: 1;
-		}
-		&__logo {
-			display: none;
-		}
-		&__side {
-			padding: 24px;
-		}
-		.link {
-			justify-self: start;
-		}
-		h1 {
-			font-size: clamp(2rem, 3vw, 2.75rem);
-			text-align: left;
-		}
-	}
-}
-@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-	.entry__art img {
-		animation: arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-	}
-}
-@keyframes arrive {
-	from {
-		opacity: 0;
-		transform: translate(-60px, 80px) rotate(-8deg);
 	}
 }
 

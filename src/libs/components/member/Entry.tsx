@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import { Logo } from '../common/ui';
 
-/** The pages before the site opens: the UniHub bird beside the form, on a phone only its small logo. */
+const photos = ['campus', 'students', 'friends'];
+
+/** The pages before the site opens: the logo above the form, and beside it pictures of university life on wide screens. */
 export function Entry({ children }: { children: React.ReactNode }) {
 	return (
 		<main className="entry">
 			<div className="entry__art">
-				<Image src="/logo.png" alt="" width={326} height={565} loading="eager" />
-				<p className="entry__name">UniHub</p>
-				<p>Your timetable, attendance and grades in one place.</p>
+				{photos.map((name) => (
+					<div key={name}>
+						<Image src={`/${name}.webp`} alt="" fill sizes="(max-width: 640px) 1px, 50vw" />
+					</div>
+				))}
 			</div>
 			<div className="entry__side">
 				<div className="entry__form">
